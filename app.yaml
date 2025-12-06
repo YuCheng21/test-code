@@ -1,0 +1,36 @@
+particle_version: 'api'  # 'api' or 'socket'
+is_offline_test: false  # offline test (only for socket version)
+logger:
+  folder_path: './logs'  # log folder path
+  retention_days: 30  # log retention days
+paths:
+  logo: './static/src/img/saa.png'  # logo path
+  icon: './static/src/img/saa.png'  # icon path
+postgresql:
+  host: '172.16.0.1'  # RGV-IPC
+  port: 5432  # PostgreSQL port
+  user: user  # PostgreSQL user
+  password: 12345678  # PostgreSQL password
+  database: Database_RGV  # PostgreSQL database
+  timeout: 60  # PostgreSQL connection timeout
+rgv:
+  - shuttle_id: '34'  # RGV ID
+    gateway:
+      target_ip: '172.16.0.1'  # Logger-IPC IP
+      target_port: 8081  # Logger-IPC socket start port
+      self_ip: '172.16.31.34'  # Gateway IP
+      self_http_port: 8088  # Gateway web port
+      executable:
+        filename: 'qgw2http3.exe'  # ASE executable file name
+        folder: './static'  # ASE executable file folder
+        has_cmd_window: False  # whether to show the command window
+        mac_addr: '61'  # Gateway MAC address last 2 string (Depends on the executable file)
+        web_svc:
+          ip: '127.0.0.1'  # Web service IP on Logger-IPC
+          port: '5678'  # Web service port on Logger-IPC
+  # - shuttle_id: '95'
+  #   gateway:
+  #     target_ip: '0.0.0.0'
+  #     target_port: 9091
+  #     self_ip: '172.16.31.95'
+  #     self_http_port: 8088

@@ -1,0 +1,7 @@
+logs
+__pycache__
+*.exe
+deployment
+_build
+_pypackages
+_pypackages.zip
